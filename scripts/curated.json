@@ -1,0 +1,45 @@
+[
+  {
+    "id": "official-cemargos-20261111",
+    "title": "Cementos Argos informa recompras por COP 120.000 millones y distribuciones por COP 695.000 millones en 2026",
+    "company": "Cementos Argos",
+    "date": "2026-11-11",
+    "category": "Asignación de capital",
+    "priority": "Alta",
+    "region": "Latinoamérica",
+    "source": "Cementos Argos · comunicado de resultados 3T26",
+    "url": "https://argos.co/resultados_financieros_3t_2026/",
+    "impact": "La cementera reportó COP 575.000 millones en dividendos pagados y COP 120.000 millones en recompras. Implicancia: referencia para comparar retorno al accionista y disciplina de inversión; no representa una decisión de UNACEM.",
+    "verification": "Fuente primaria revisada",
+    "source_tier": "Fuente primaria revisada"
+  },
+  {
+    "id": "official-grupoargos-20261118",
+    "title": "Grupo Argos anuncia segunda readquisición de acciones por cerca de COP 150.000 millones",
+    "company": "Grupo Argos",
+    "date": "2026-11-18",
+    "category": "Asignación de capital",
+    "priority": "Alta",
+    "region": "Latinoamérica",
+    "source": "Grupo Argos · comunicado ACE 1.0",
+    "url": "https://www.grupoargos.com/noticias/grupo-argos-avanza-en-ace-1-0-con-una-readquisicion-de-acciones-por-cerca-de-cop-150-000-millones/",
+    "impact": "El holding anunció una adjudicación cercana a COP 150.000 millones; distinguir la recompra de Grupo Argos del programa propio de Cementos Argos. Implicancia: referencia de política de distribución de capital.",
+    "verification": "Fuente primaria revisada",
+    "source_tier": "Fuente primaria revisada"
+  },
+  {
+    "id": "official-grupoargos-20261120",
+    "title": "Grupo Argos vende acciones de Cementos Argos por más de COP 330.000 millones para fortalecer sus recompras",
+    "company": "Grupo Argos / Cementos Argos",
+    "date": "2026-11-20",
+    "event_date": "2026-11-19",
+    "category": "Asignación de capital",
+    "priority": "Alta",
+    "region": "Latinoamérica",
+    "source": "Grupo Argos · comunicado ACE 1.0",
+    "url": "https://www.grupoargos.com/noticias/grupo-argos-vendio-acciones-de-cementos-argos-para-aumentar-el-flotante-y-fortalecer-su-visibilidad-en-los-mercados-internacionales/",
+    "impact": "La operación del 19 de noviembre abarcó cerca de 35 millones de acciones, manteniendo el control. Implicancia: mayor flotante potencial de Cementos Argos y recursos para recompras del holding; vigilar cambios en liquidez y asignación de capital.",
+    "verification": "Fuente primaria revisada",
+    "source_tier": "Fuente primaria revisada"
+  }
+]

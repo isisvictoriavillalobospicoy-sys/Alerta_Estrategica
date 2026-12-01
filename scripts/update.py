@@ -4,12 +4,51 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'site'/'alertas.json'
 STATUS=ROOT/'site'/'estado.json'
-QUERIES=[
- ('Perú','(UNACEM OR Pacasmayo OR Yura OR "Cementos Inka" OR ASOCEM) (cemento OR clinker OR concreto OR OPA) when:7d','es-419','PE','PE:es-419'),
- ('Perú','(cemento OR concreto OR clinker) (Perú OR peruano) (precios OR importaciones OR despachos OR construcción) when:7d','es-419','PE','PE:es-419'),
- ('Latinoamérica','(Cemex OR Argos OR Holcim OR "Loma Negra" OR Votorantim) (cemento OR concreto OR adquisición OR EBITDA) when:7d','es-419','MX','MX:es-419'),
- ('Global','(Holcim OR "Heidelberg Materials" OR CRH OR Cemex OR "Titan Cement") (cement OR clinker OR acquisition OR earnings OR capacity) when:7d','en-US','US','US:en')]
-COMPANIES=[('unacem','Grupo UNACEM'),('pacasmayo','Cementos Pacasmayo'),('holcim','Holcim'),('yura','Yura'),('cementos inka','Cementos Inka'),('cemex','Cemex'),('argos','Cementos Argos'),('heidelberg','Heidelberg Materials'),('votorantim','Votorantim'),('loma negra','Loma Negra'),('crh','CRH'),('titan cement','Titan Cement'),('asocem','ASOCEM')]
+
+# Separate company and topic queries avoid overcrowding a single feed.
+# Index searches are not equivalent to a direct crawl of every official site.
+CAPITAL='(recompra OR readquisición OR recompras OR dividendos OR deuda OR "asignación de capital" OR buyback OR repurchase OR dividend OR refinancing)'
+BUSINESS='(adquisición OR OPA OR EBITDA OR resultados OR precios OR inversión OR capacidad OR acquisition OR earnings OR expansion OR capex)'
+QUERIES=[]
+def query(region,q):
+ lang,gl,ceid={'Perú':('es-419','PE','PE:es-419'),'Latinoamérica':('es-419','CO','CO:es-419'),'Global':('en-US','US','US:en')}[region]
+ QUERIES.append((region,q+' when:30d',lang,gl,ceid))
+for region,issuer in [
+ ('Perú','(UNACEM OR "Cementos Pacasmayo")'),
+ ('Perú','("Cementos Yura" OR "Cementos Inka" OR "Cementos Selva" OR "Caliza Cemento Inca")'),
+ ('Latinoamérica','("Cementos Argos" OR "Grupo Argos")'),
+ ('Latinoamérica','(Cemex OR "Loma Negra" OR Votorantim OR "Cemento Melón")'),
+ ('Latinoamérica','("Cementos Progreso" OR "Cementos Fortaleza" OR "Cementos Moctezuma" OR "Cemento Polpaico")'),
+ ('Global','(Holcim OR Amrize OR "Heidelberg Materials")'),
+ ('Global','(CRH OR "Titan Cement" OR "UltraTech Cement" OR "Taiheiyo Cement")'),
+ ('Global','("Buzzi" OR "Vicat" OR "Martin Marietta" OR "Vulcan Materials")')]:
+ query(region,issuer+' '+CAPITAL)
+ query(region,issuer+' '+BUSINESS)
+for region,q in [
+ ('Perú','(cemento OR clinker OR concreto) (Perú OR peruano) (precios OR demanda OR importaciones OR despachos OR antidumping OR competencia)'),
+ ('Perú','(site:smv.gob.pe OR site:asocem.org.pe OR site:bcrp.gob.pe OR site:gob.pe) (cemento OR UNACEM OR Pacasmayo OR clinker)'),
+ ('Latinoamérica','(site:argos.co OR site:grupoargos.com OR site:superfinanciera.gov.co) (recompra OR readquisición OR dividendos OR EBITDA OR adquisición OR resultados)'),
+ ('Perú','(site:unacem.com OR site:unacemcorp.com OR site:cementospacasmayo.com.pe) '+BUSINESS),
+ ('Latinoamérica','(site:cemex.com OR site:argos.co OR site:lomanegra.com OR site:votorantimcimentos.com) '+BUSINESS),
+ ('Global','(site:holcim.com OR site:heidelbergmaterials.com OR site:crh.com OR site:amrize.com) ('+CAPITAL[1:-1]+' OR acquisition OR earnings OR capacity)'),
+ ('Global','(cement OR clinker OR concrete OR aggregates) (antitrust OR tariffs OR imports OR decarbonization OR capacity OR carbon capture)'),
+ ('Latinoamérica','(cemento OR clinker OR concreto) (precios OR demanda OR producción OR importaciones OR descarbonización OR combustibles alternativos)')]:
+ query(region,q)
+# A maintained source registry. An RSS label alone is not proof of a primary announcement.
+OFFICIAL_DOMAINS=['argos.co','grupoargos.com','superfinanciera.gov.co','smv.gob.pe','bvl.com.pe','asocem.org.pe','bcrp.gob.pe','gob.pe','unacem.com','unacemcorp.com','cementospacasmayo.com.pe','cemex.com','holcim.com','heidelbergmaterials.com','crh.com','amrize.com','lomanegra.com','votorantimcimentos.com','titancement.com','buzzi.com','vicat.com','ultratechcement.com','sec.gov','fne.gob.cl','indecopi.gob.pe','inegi.org.mx','dane.gov.co']
+MEDIA_DOMAINS=['reuters.com','bloomberg.com','gestion.pe','elcomercio.pe','semanaeconomica.com','larepublica.co','valoraanalitik.com','portafolio.co','eleconomista.com.mx','eleconomista.es','cemnet.com','globalcement.com','worldcement.com','agg-net.com','constructiondive.com','businesswire.com','prnewswire.com','globenewswire.com','infobae.com','revistaconstruir.com','revistaeconomia.com','reforma.com','df.cl','ambito.com','cronista.com','marketscreener.com','thedailystar.net','cdrecycler.com']
+MEDIA_NAMES=['reuters','bloomberg','gestion','el comercio','semana economica','larepublica co','la republica','valora analitik','portafolio','el economista','cemnet com','global cement','world cement','agg net','construction demolition recycling','business wire','pr newswire','globe newswire','infobae','revista construir','revista economia','reforma','diario financiero','ambito','el cronista','www marketscreener com','the daily star']
+def host(url):
+ try: return (urllib.parse.urlparse(url).hostname or '').lower().rstrip('.')
+ except ValueError: return ''
+def domain_in(h,domains): return any(h==d or h.endswith('.'+d) for d in domains)
+def tier(source,source_url='',url=''):
+ h=host(source_url) or host(url)
+ if domain_in(h,OFFICIAL_DOMAINS): return 'Fuente oficial indexada'
+ if domain_in(h,MEDIA_DOMAINS) or norm(source) in MEDIA_NAMES: return 'Medio seleccionado'
+ return 'Fuente no admitida'
+
+COMPANIES=[('grupo argos','Grupo Argos'),('amrize','Amrize'),('ultratech cement','UltraTech Cement'),('cementos progreso','Cementos Progreso'),('cementos moctezuma','Cementos Moctezuma'),('cementos fortaleza','Cementos Fortaleza'),('cemento polpaico','Polpaico'),('buzzi','Buzzi'),('vicat','Vicat'),('martin marietta','Martin Marietta'),('vulcan materials','Vulcan Materials'),('unacem','Grupo UNACEM'),('pacasmayo','Cementos Pacasmayo'),('holcim','Holcim'),('yura','Yura'),('cementos inka','Cementos Inka'),('cemex','Cemex'),('argos','Cementos Argos'),('heidelberg','Heidelberg Materials'),('votorantim','Votorantim'),('loma negra','Loma Negra'),('crh','CRH'),('titan cement','Titan Cement'),('asocem','ASOCEM')]
 def norm(s): return ' '.join(re.findall(r'\w+',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode()))
 def has(t,words): return any(re.search(r'\b'+re.escape(w)+r'\b',t) for w in words)
 
@@ -24,10 +63,12 @@ NOISE=[
  'fired because','wore a skirt','aniversario','anos de olavarria','comision de sostenibilidad','fabrica de morata','jovenes de jerez'
 ]
 EVENTS=[
+ ('Asignación de capital',['recompra','recompras','readquisicion','readquisiciones','recomprar','recomprado','recomprara','buyback','buybacks','share repurchase','repurchase','repurchases','dividendo','dividendos','dividend','dividends','asignacion de capital','capital allocation','emision de bonos','bond issuance','refinanciacion','refinancing','desapalancamiento','deleveraging','amortizacion de deuda','venta de acciones','vendio acciones','vende acciones','sold shares','reduccion de capital','capital reduction']),
+ ('Gobierno corporativo',['director independiente','gerencia corporativa','chief executive','ceo','cfo','junta directiva','board appointment','nombramiento','designacion']),
  ('M&A y expansión',['opa','oferta publica de adquisicion','adquisicion','adquiere','adquirir','adquisiciones','acquisition','acquire','acquires','acquiring','merger','fusion','takeover','takes control','toma control','control de cementos','participacion en cementos','acciones de cementos','acciones logro comprar','comprara','comprar','desinversion','divestment','expansion','expand','expande','ampliacion de planta','nueva planta','new plant','capacidad productiva','production capacity','capex','inversion','investment','integracion de nuevos activos','manufacture for','produccion para','cierre de planta','plant closure','director independiente','gerencia corporativa','chief executive','ceo','cfo']),
  ('Resultados financieros',['ebitda','reports earnings','reports q3','reports q4','reports q1','reports q2','reporta resultados','resultados financieros','resultados trimestrales','utilidad neta','margen operativo','operating margin','net profit','net income','dividendo','dividend','revenue','ingresos consolidados']),
  ('Sostenibilidad y tecnología',['descarbonizacion','decarbonization','carbon capture','captura de carbono','arcilla calcinada','calcined clay','combustibles alternativos','alternative fuels','emisiones de co2','emisiones de carbono','inteligencia artificial','artificial intelligence','prospeccion comercial','eficiencia energetica','energy efficiency']),
- ('Mercado y competencia',['precio','precios','price increase','price increases','cement prices','ventas de cemento','cement sales','caida de las ventas','despacho','despachos','importaciones','imports','exportaciones','exports','cuota de mercado','market share','demanda de cemento','cement demand','costos de produccion','production costs','antidumping','antitrust','libre competencia','competencia economica','abastecimiento de cemento','cement shortage','escasez de cemento'])
+ ('Mercado y competencia',['precio','precios','price increase','price increases','cement prices','ventas de cemento','cement sales','caida de las ventas','despacho','despachos','importaciones','imports','exportaciones','exports','cuota de mercado','market share','demanda de cemento','cement demand','costos de produccion','production costs','antidumping','antitrust','libre competencia','competencia economica','abastecimiento de cemento','cement shortage','escasez de cemento','cement production','produccion de cemento','cement shipments','shipment volumes','volumenes de cemento','cement volumes','arancel','aranceles','tariffs','investigacion antimonopolio','competition authority','cartel'])
 ]
 def company_matches(t):
  sector=has(t,SECTOR)
@@ -38,8 +79,8 @@ def company_matches(t):
    # Pacasmayo, Yura and Argos can refer to geography/other companies.
    if k=='pacasmayo' and not (has(t,['cementos pacasmayo','cemento pacasmayo','holcim']) or (sector and has(t,['empresa','cementera']))): continue
    if k=='yura' and not (has(t,['cementos yura','cemento yura','yura sa','cementera yura']) or (sector and has(t,['empresa','cementera']))): continue
-   if k=='argos' and not (has(t,['cementos argos','cemento argos','argos cement']) or (sector and not has(t,['grupo argos','grupo sura']))): continue
-   if k=='crh' and not (sector or has(t,['crh plc','crh to acquire','crh comprara','crh adquiere','karreman quarries'])): continue
+   if k=='argos' and not (has(t,['cementos argos','cemento argos','argos cement','cemargos']) or (sector and not has(t,['grupo argos','grupo sura']))): continue
+   if k=='crh' and not (sector or has(t,['crh plc','crh to acquire','crh comprara','crh adquiere','karreman quarries','crh announces','crh reports','crh share','crh buyback'])): continue
   matches.append(v)
  return matches
 def strategic_topic(t):
@@ -60,6 +101,8 @@ def group_key(a):
  if has(t,['holcim']) and has(t,['pacasmayo']) and has(t,['93 65']): return 'holcim-pacasmayo-stake-93-65'
  return None
 def source_score(a):
+ if a.get('verification')=='Fuente primaria revisada': return 10
+ if a.get('source_tier')=='Fuente oficial indexada': return 5
  s=norm(a.get('source',''))
  if s in ['business wire','pr newswire','globe newswire']: return 4
  if s in ['gestion','reuters','bloomberg','infobae','cemnet com','agg net','construction demolition recycling','el economista','larepublica co','revista construir']: return 3
@@ -80,6 +123,10 @@ def quality_tests():
  '159 años de Olavarría: del campamento en el Tapalqué a la ciudad del cemento',
  'Preferencial de Sura y de Argos, entre las más llamativas para invertir la prima de Navidad']
  good=[
+ 'Grupo Argos avanza en ACE 1.0 con una readquisición de acciones por cerca de COP 150.000 millones',
+ 'Cementos Argos ejecuta recompras de acciones por COP 120.000 millones',
+ 'Grupo Argos vendió acciones de Cementos Argos para fortalecer su programa de recompras',
+ 'Amrize announces share repurchase program',
  'Holcim aumenta su participación en Cementos Pacasmayo al 93,65 %',
  'CRH to acquire Karreman Quarries in Australia',
  'Diego Macera se incorpora como director independiente de Grupo UNACEM',
@@ -93,8 +140,8 @@ def quality_tests():
 def classify(title,region):
  t=norm(title); company=' / '.join(company_matches(t)) or 'Mercado cementero'
  cat=strategic_topic(t) or 'Mercado y competencia'
- impacts={'M&A y expansión':'Contrastar alcance, inversión, control y efecto competitivo con el anuncio oficial.','Resultados financieros':'Contrastar cifras, periodo y factores de rentabilidad con el reporte oficial.','Sostenibilidad y tecnología':'Evaluar posibles efectos en eficiencia, costos, emisiones o productividad comercial.','Mercado y competencia':'Contrastar precios, demanda, volúmenes y participación con datos oficiales.'}
- priority='Alta' if (region=='Perú' or has(t,['unacem','cementos pacasmayo','cementos yura','cementos inka'])) and cat in ['M&A y expansión','Resultados financieros','Mercado y competencia'] else 'Media'
+ impacts={'Asignación de capital':'Analizar disciplina financiera, retorno a accionistas, liquidez y capacidad de inversión frente a pares.','Gobierno corporativo':'Evaluar continuidad estratégica, cambios de liderazgo y ejecución del plan.','M&A y expansión':'Contrastar alcance, inversión, control y efecto competitivo con el anuncio oficial.','Resultados financieros':'Contrastar cifras, periodo y factores de rentabilidad con el reporte oficial.','Sostenibilidad y tecnología':'Evaluar posibles efectos en eficiencia, costos, emisiones o productividad comercial.','Mercado y competencia':'Contrastar precios, demanda, volúmenes y participación con datos oficiales.'}
+ priority='Alta' if cat=='Asignación de capital' or (region=='Perú' or has(t,['unacem','cementos pacasmayo','cementos yura','cementos inka'])) and cat in ['M&A y expansión','Resultados financieros','Mercado y competencia','Asignación de capital','Gobierno corporativo'] else 'Media'
  return company,cat,priority,'Hipótesis de seguimiento: '+impacts[cat]
 
 def parse(raw,region,now):
@@ -109,11 +156,14 @@ def parse(raw,region,now):
   try:
    d=email.utils.parsedate_to_datetime(node.findtext('pubDate') or '')
    if d.tzinfo is None: d=d.replace(tzinfo=dt.timezone.utc)
-   if d<now-dt.timedelta(days=8) or d>now+dt.timedelta(hours=1): continue
+   if d<now-dt.timedelta(days=31) or d>now+dt.timedelta(hours=1): continue
   except (ValueError,TypeError,OverflowError): continue
-  if not relevant(title): continue
+  source_node=node.find('source')
+  source_url=source_node.get('url','') if source_node is not None else ''
+  quality=tier(source,source_url,url)
+  if quality=='Fuente no admitida' or not relevant(title): continue
   company,cat,priority,impact=classify(title,region)
-  out.append(dict(id='rss-'+hashlib.sha256(norm(title).encode()).hexdigest()[:24],title=title,company=company,date=d.astimezone(dt.timezone(dt.timedelta(hours=-5))).date().isoformat(),published_at=d.astimezone(dt.timezone.utc).isoformat(),category=cat,priority=priority,region=region,source=source,url=url,impact=impact,verification='Pendiente de contraste'))
+  out.append(dict(id='rss-'+hashlib.sha256(norm(title).encode()).hexdigest()[:24],title=title,company=company,date=d.astimezone(dt.timezone(dt.timedelta(hours=-5))).date().isoformat(),published_at=d.astimezone(dt.timezone.utc).isoformat(),category=cat,priority=priority,region=region,source=source,url=url,impact=impact,source_url=source_url,source_tier=quality,verification='Pendiente de lectura del original' if quality=='Fuente oficial indexada' else 'Pendiente de contraste primario'))
  return out
 def fetch(q):
  region,query,hl,gl,ceid=q
@@ -126,12 +176,20 @@ def main():
  previous=json.loads(DATA.read_text())
  old=[]
  for a in previous:
-  if not relevant(a['title']): continue
+  if a.get('verification')=='Fuente primaria revisada':
+   old.append(a); continue
+  quality=tier(a.get('source',''),a.get('source_url',''),a['url'])
+  if quality=='Fuente no admitida' or not relevant(a['title']): continue
   a['company'],a['category'],a['priority'],a['impact']=classify(a['title'],a['region'])
+  a['source_tier']=quality
+  a['verification']='Pendiente de lectura del original' if quality=='Fuente oficial indexada' else 'Pendiente de contraste primario'
   old.append(a)
  removed=len(previous)-len(old)
+ curated=json.loads((ROOT/'scripts'/'curated.json').read_text())
+ existing={a['id'] for a in curated}
+ old=[a for a in old if a['id'] not in existing]+curated
  seen={norm(x['title']) for x in old}; urls={x['url'] for x in old}; new=[]; errors=[]; successful=0
- with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+ with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
   for q,f in zip(QUERIES,[pool.submit(fetch,q) for q in QUERIES]):
    try: items=f.result(); successful+=1
    except Exception as e: errors.append(q[0]+': '+type(e).__name__); continue
@@ -143,7 +201,7 @@ def main():
  duplicates=len(old)+len(new)-len(deduped)
  combined=sorted(deduped,key=lambda x:x.get('published_at',x['date']),reverse=True)[:2000]
  DATA.write_text(json.dumps(combined,ensure_ascii=False,indent=2)+'\n')
- STATUS.write_text(json.dumps(dict(last_attempt_utc=dt.datetime.now(dt.timezone.utc).isoformat(),successful_queries=successful,total_queries=len(QUERIES),new_records=sum(a in combined for a in new),removed_irrelevant=removed,merged_duplicates=duplicates,errors=errors,mode='RSS; filtro de relevancia estratégica v2; titulares pendientes de contraste'),ensure_ascii=False,indent=2)+'\n')
+ STATUS.write_text(json.dumps(dict(last_attempt_utc=dt.datetime.now(dt.timezone.utc).isoformat(),successful_queries=successful,total_queries=len(QUERIES),new_records=sum(a in combined for a in new),removed_irrelevant=removed,merged_duplicates=duplicates,errors=errors,mode='v3; fuentes seleccionadas; cobertura 30 días; fuentes primarias revisadas separadas'),ensure_ascii=False,indent=2)+'\n')
  print(f'{successful}/{len(QUERIES)} consultas, {removed} descartes históricos, {duplicates} duplicados de evento, {len(combined)} registros finales')
  if not successful: print('AVISO: ninguna fuente accesible; se conserva la base anterior.')
 if __name__=='__main__': main()
