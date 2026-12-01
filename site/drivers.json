@@ -1,1 +1,521 @@
-{"updated_at":null,"series":{}}
+{
+  "updated_at": "2026-12-01T07:39:38.042131+00:00",
+  "series": {
+    "inflation": {
+      "code": "PN01273PM",
+      "frequency": "monthly",
+      "points": [
+        {
+          "period": "Oct.2025",
+          "value": 1.35177475650182
+        },
+        {
+          "period": "Nov.2025",
+          "value": 1.36861256988846
+        },
+        {
+          "period": "Dic.2025",
+          "value": 1.50879973918667
+        },
+        {
+          "period": "Ene.2026",
+          "value": 1.70091694832201
+        },
+        {
+          "period": "Feb.2026",
+          "value": 2.21416625767848
+        },
+        {
+          "period": "Mar.2026",
+          "value": 3.80454581291585
+        },
+        {
+          "period": "Abr.2026",
+          "value": 4.01414363472928
+        },
+        {
+          "period": "May.2026",
+          "value": 3.90505240621645
+        },
+        {
+          "period": "Jun.2026",
+          "value": 4.00890965651766
+        },
+        {
+          "period": "Jul.2026",
+          "value": 4.06515256208199
+        },
+        {
+          "period": "Ago.2026",
+          "value": 4.43780929778608
+        },
+        {
+          "period": "Sep.2026",
+          "value": 4.54865469481509
+        },
+        {
+          "period": "Oct.2026",
+          "value": 5.25100548299322
+        }
+      ],
+      "error": null,
+      "fetched_at": "2026-12-01T07:39:38.031422+00:00"
+    },
+    "fx": {
+      "code": "PD04638PD",
+      "frequency": "daily",
+      "points": [
+        {
+          "period": "02.Oct.26",
+          "value": 3.43814285714286
+        },
+        {
+          "period": "05.Oct.26",
+          "value": 3.42714285714286
+        },
+        {
+          "period": "06.Oct.26",
+          "value": 3.43471428571429
+        },
+        {
+          "period": "07.Oct.26",
+          "value": 3.44978571428571
+        },
+        {
+          "period": "09.Oct.26",
+          "value": 3.45385714285714
+        },
+        {
+          "period": "12.Oct.26",
+          "value": 3.43892857142857
+        },
+        {
+          "period": "13.Oct.26",
+          "value": 3.43785714285714
+        },
+        {
+          "period": "14.Oct.26",
+          "value": 3.43914285714286
+        },
+        {
+          "period": "15.Oct.26",
+          "value": 3.42821428571429
+        },
+        {
+          "period": "16.Oct.26",
+          "value": 3.42828571428571
+        },
+        {
+          "period": "19.Oct.26",
+          "value": 3.43928571428571
+        },
+        {
+          "period": "20.Oct.26",
+          "value": 3.43092857142857
+        },
+        {
+          "period": "21.Oct.26",
+          "value": 3.43357142857143
+        },
+        {
+          "period": "22.Oct.26",
+          "value": 3.44671428571429
+        },
+        {
+          "period": "23.Oct.26",
+          "value": 3.44871428571429
+        },
+        {
+          "period": "26.Oct.26",
+          "value": 3.44228571428571
+        },
+        {
+          "period": "27.Oct.26",
+          "value": 3.44971428571429
+        },
+        {
+          "period": "28.Oct.26",
+          "value": 3.454
+        },
+        {
+          "period": "29.Oct.26",
+          "value": 3.46057142857143
+        },
+        {
+          "period": "30.Oct.26",
+          "value": 3.46392857142857
+        },
+        {
+          "period": "02.Nov.26",
+          "value": 3.46057142857143
+        },
+        {
+          "period": "03.Nov.26",
+          "value": 3.46342857142857
+        },
+        {
+          "period": "04.Nov.26",
+          "value": 3.44714285714286
+        },
+        {
+          "period": "05.Nov.26",
+          "value": 3.44871428571429
+        },
+        {
+          "period": "06.Nov.26",
+          "value": 3.42857142857143
+        },
+        {
+          "period": "09.Nov.26",
+          "value": 3.41214285714286
+        },
+        {
+          "period": "10.Nov.26",
+          "value": 3.41621428571429
+        },
+        {
+          "period": "11.Nov.26",
+          "value": 3.41085714285714
+        },
+        {
+          "period": "12.Nov.26",
+          "value": 3.40585714285714
+        },
+        {
+          "period": "13.Nov.26",
+          "value": 3.40128571428572
+        },
+        {
+          "period": "16.Nov.26",
+          "value": 3.41357142857143
+        },
+        {
+          "period": "17.Nov.26",
+          "value": 3.41171428571429
+        },
+        {
+          "period": "18.Nov.26",
+          "value": 3.43214285714286
+        },
+        {
+          "period": "19.Nov.26",
+          "value": 3.44128571428571
+        },
+        {
+          "period": "20.Nov.26",
+          "value": 3.45442857142857
+        },
+        {
+          "period": "23.Nov.26",
+          "value": 3.452
+        },
+        {
+          "period": "24.Nov.26",
+          "value": 3.47721428571429
+        },
+        {
+          "period": "25.Nov.26",
+          "value": 3.49157142857143
+        },
+        {
+          "period": "26.Nov.26",
+          "value": 3.47757142857143
+        },
+        {
+          "period": "27.Nov.26",
+          "value": 3.46014285714286
+        }
+      ],
+      "error": null,
+      "fetched_at": "2026-12-01T07:39:38.041728+00:00"
+    },
+    "oil": {
+      "code": "PD04705XD",
+      "frequency": "daily",
+      "points": [
+        {
+          "period": "02.Oct.26",
+          "value": 91.11
+        },
+        {
+          "period": "05.Oct.26",
+          "value": 89.43
+        },
+        {
+          "period": "06.Oct.26",
+          "value": 89.44
+        },
+        {
+          "period": "07.Oct.26",
+          "value": 88.28
+        },
+        {
+          "period": "08.Oct.26",
+          "value": 91.49
+        },
+        {
+          "period": "09.Oct.26",
+          "value": 91.85
+        },
+        {
+          "period": "12.Oct.26",
+          "value": 93.74
+        },
+        {
+          "period": "13.Oct.26",
+          "value": 94.14
+        },
+        {
+          "period": "14.Oct.26",
+          "value": 95.09
+        },
+        {
+          "period": "15.Oct.26",
+          "value": 97.97
+        },
+        {
+          "period": "16.Oct.26",
+          "value": 101.41
+        },
+        {
+          "period": "19.Oct.26",
+          "value": 103.66
+        },
+        {
+          "period": "20.Oct.26",
+          "value": 101.79
+        },
+        {
+          "period": "21.Oct.26",
+          "value": 101.85
+        },
+        {
+          "period": "22.Oct.26",
+          "value": 105.9
+        },
+        {
+          "period": "23.Oct.26",
+          "value": 108.33
+        },
+        {
+          "period": "26.Oct.26",
+          "value": 101.76
+        },
+        {
+          "period": "27.Oct.26",
+          "value": 99.9
+        },
+        {
+          "period": "28.Oct.26",
+          "value": 102.78
+        },
+        {
+          "period": "29.Oct.26",
+          "value": 102.0
+        },
+        {
+          "period": "30.Oct.26",
+          "value": 104.12
+        },
+        {
+          "period": "02.Nov.26",
+          "value": 96.46
+        },
+        {
+          "period": "03.Nov.26",
+          "value": 96.09
+        },
+        {
+          "period": "04.Nov.26",
+          "value": 88.12
+        },
+        {
+          "period": "05.Nov.26",
+          "value": 90.52
+        },
+        {
+          "period": "06.Nov.26",
+          "value": 90.83
+        },
+        {
+          "period": "09.Nov.26",
+          "value": 86.85
+        },
+        {
+          "period": "10.Nov.26",
+          "value": 86.04
+        },
+        {
+          "period": "11.Nov.26",
+          "value": 86.53
+        },
+        {
+          "period": "12.Nov.26",
+          "value": 88.74
+        },
+        {
+          "period": "13.Nov.26",
+          "value": 88.56
+        },
+        {
+          "period": "16.Nov.26",
+          "value": 85.72
+        },
+        {
+          "period": "17.Nov.26",
+          "value": 86.01
+        },
+        {
+          "period": "18.Nov.26",
+          "value": 83.26
+        },
+        {
+          "period": "19.Nov.26",
+          "value": 83.21
+        },
+        {
+          "period": "20.Nov.26",
+          "value": 83.98
+        },
+        {
+          "period": "23.Nov.26",
+          "value": 80.57
+        },
+        {
+          "period": "24.Nov.26",
+          "value": 82.34
+        },
+        {
+          "period": "25.Nov.26",
+          "value": 84.05
+        },
+        {
+          "period": "26.Nov.26",
+          "value": 84.05
+        }
+      ],
+      "error": null,
+      "fetched_at": "2026-12-01T07:39:38.031140+00:00"
+    },
+    "construction": {
+      "code": "PN01724AM",
+      "frequency": "monthly",
+      "points": [
+        {
+          "period": "Sep.2025",
+          "value": 10.4578661025653
+        },
+        {
+          "period": "Oct.2025",
+          "value": 4.58657963415681
+        },
+        {
+          "period": "Nov.2025",
+          "value": 9.91616586482192
+        },
+        {
+          "period": "Dic.2025",
+          "value": 12.0142558656837
+        },
+        {
+          "period": "Ene.2026",
+          "value": 15.4359113712411
+        },
+        {
+          "period": "Feb.2026",
+          "value": 8.77079777774311
+        },
+        {
+          "period": "Mar.2026",
+          "value": 15.3819303126666
+        },
+        {
+          "period": "Abr.2026",
+          "value": 13.04348574948
+        },
+        {
+          "period": "May.2026",
+          "value": 5.9926292942361
+        },
+        {
+          "period": "Jun.2026",
+          "value": 9.37735395022016
+        },
+        {
+          "period": "Jul.2026",
+          "value": 9.88471962570343
+        },
+        {
+          "period": "Ago.2026",
+          "value": 10.3507025204907
+        },
+        {
+          "period": "Sep.2026",
+          "value": 8.84003881627603
+        }
+      ],
+      "error": null,
+      "fetched_at": "2026-12-01T07:39:38.035357+00:00"
+    },
+    "rate": {
+      "code": "PD04722MM",
+      "frequency": "monthly",
+      "points": [
+        {
+          "period": "Oct.2025",
+          "value": 4.25
+        },
+        {
+          "period": "Nov.2025",
+          "value": 4.25
+        },
+        {
+          "period": "Dic.2025",
+          "value": 4.25
+        },
+        {
+          "period": "Ene.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Feb.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Mar.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Abr.2026",
+          "value": 4.25
+        },
+        {
+          "period": "May.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Jun.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Jul.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Ago.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Sep.2026",
+          "value": 4.25
+        },
+        {
+          "period": "Oct.2026",
+          "value": 4.25
+        }
+      ],
+      "error": null,
+      "fetched_at": "2026-12-01T07:39:38.040873+00:00"
+    }
+  }
+}
