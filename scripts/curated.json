@@ -41,5 +41,33 @@
     "impact": "La operación del 19 de noviembre abarcó cerca de 35 millones de acciones, manteniendo el control. Implicancia: mayor flotante potencial de Cementos Argos y recursos para recompras del holding; vigilar cambios en liquidez y asignación de capital.",
     "verification": "Fuente primaria revisada",
     "source_tier": "Fuente primaria revisada"
+  },
+  {
+    "id": "official-grupoargos-20261104",
+    "title": "Grupo Argos anuncia una nueva oferta de readquisición por hasta COP 150.000 millones",
+    "company": "Grupo Argos",
+    "date": "2026-11-04",
+    "category": "Asignación de capital",
+    "priority": "Alta",
+    "region": "Latinoamérica",
+    "source": "Grupo Argos · comunicado ACE 1.0",
+    "url": "https://www.grupoargos.com/noticias/grupo-argos-lanza-una-nueva-oferta-de-readquisicion-de-acciones-hasta-por-cop-150-000-millones-como-parte-de-la-ejecucion-de-ace-1-0/",
+    "impact": "El anuncio corresponde al inicio de la segunda oferta, dentro de la meta de readquisición por COP 500.000 millones. No confundir el monto máximo ofrecido con la adjudicación posterior del 18 de noviembre.",
+    "verification": "Fuente primaria revisada",
+    "source_tier": "Fuente primaria revisada"
+  },
+  {
+    "id": "official-grupoargos-20261112",
+    "title": "Grupo Argos reporta COP 290.000 millones acumulados en readquisiciones y evalúa aumentar el flotante de Cementos Argos",
+    "company": "Grupo Argos / Cementos Argos",
+    "date": "2026-11-12",
+    "category": "Asignación de capital",
+    "priority": "Alta",
+    "region": "Latinoamérica",
+    "source": "Grupo Argos · resultados 3T26",
+    "url": "https://www.grupoargos.com/noticias/grupo-argos-acelera-la-ejecucion-de-ace-1-0-con-mayor-generacion-de-caja-menor-deuda-y-valorizacion-de-sus-acciones-reportando-un-ebitda-de-cop-21-billones-y-un-margen-del-25/",
+    "impact": "Al 12 de noviembre se evaluaba reducir marginalmente la participación sin ceder el control; distinguir esta evaluación de la venta materializada el 19 de noviembre.",
+    "verification": "Fuente primaria revisada",
+    "source_tier": "Fuente primaria revisada"
   }
 ]

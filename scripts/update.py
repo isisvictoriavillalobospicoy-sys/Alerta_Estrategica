@@ -95,6 +95,15 @@ def relevant(title):
  return bool((company_matches(t) or has(t,SECTOR)) and strategic_topic(t))
 def group_key(a):
  t=norm(a['title'])
+ # Event-specific clusters retain separate stages of the same program.
+ date=a.get('date','')
+ if has(t,['grupo argos']):
+  if '2026-11-19'<=date<='2026-11-22' and has(t,['cementos argos','cemargos']) and has(t,['vendio','vende','venta','sold shares','flotante']): return 'grupoargos-sale-nov19'
+  if '2026-11-18'<=date<='2026-11-19' and has(t,['recompra','readquisicion','recompras','recomprar']) and has(t,['150 000','149 200','segunda','segunda oferta']): return 'grupoargos-award-nov18'
+  if '2026-11-03'<=date<='2026-11-06' and has(t,['recompra','readquisicion','recompras']) and has(t,['150 000','segunda']): return 'grupoargos-offer-nov04'
+  if '2026-11-12'<=date<='2026-11-17' and has(t,['recompra','recomprar','readquisicion','participacion','flotante','ebitda']) and has(t,['cementos argos','cemargos','ace','resultados','ebitda','recompra','readquisicion','participacion']): return 'grupoargos-results-nov12'
+ if has(t,['cementos argos']) and not has(t,['grupo argos']) and '2026-11-11'<=date<='2026-11-13' and has(t,['ebitda','recompras','utilidad neta','recompra','distribuciones']): return 'cementosargos-results-nov11'
+ if has(t,['olympic cement']) and has(t,['heidelberg']) and has(t,['manufacture','expand','produccion','acuerdo']): return 'heidelberg-olympic-cement'
  # Only merge known strongly identifiable equivalent stories, not whole companies.
  if has(t,['crh']) and has(t,['karreman quarries','brisbane']) and has(t,['acquire','acquisition','comprara','adquisicion','adquiere']): return 'crh-karreman-brisbane-acquisition'
  if has(t,['holcim','huaxin']) and has(t,['huaxin']) and has(t,['philippines','filipinas']) and has(t,['control','acquisition','adquisicion']): return 'huaxin-holcim-philippines-control'
