@@ -1,7 +1,7 @@
 import datetime as dt,json,math,urllib.request,concurrent.futures
 from pathlib import Path
 OUT=Path(__file__).resolve().parents[1]/'site'/'drivers.json'
-SERIES={'inflation':('PN01273PM','monthly'),'fx':('PD04638PD','daily'),'oil':('PD04705XD','daily'),'construction':('PN01724AM','monthly'),'rate':('PD04722MM','monthly')}
+SERIES={'inflation':('PN01273PM','monthly'),'fx':('PD04638PD','daily'),'oil':('PD04705XD','daily'),'construction':('PN01724AM','monthly'),'rate':('PD04722MM','monthly'),'copper':('PD04701XD','daily'),'publiccap':('PN02210FM','monthly')}
 def fetch(spec):
  code,freq=spec
  now=dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
