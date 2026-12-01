@@ -1,10 +1,10 @@
 {
-  "last_attempt_utc": "2026-12-01T07:00:31.751202+00:00",
-  "successful_queries": 4,
-  "total_queries": 4,
-  "new_records": 0,
-  "removed_irrelevant": 33,
-  "merged_duplicates": 6,
+  "last_attempt_utc": "2026-12-01T07:04:20.288077+00:00",
+  "successful_queries": 24,
+  "total_queries": 24,
+  "new_records": 25,
+  "removed_irrelevant": 1,
+  "merged_duplicates": 1,
   "errors": [],
-  "mode": "RSS; filtro de relevancia estratégica v2; titulares pendientes de contraste"
+  "mode": "v3; fuentes seleccionadas; cobertura 30 días; fuentes primarias revisadas separadas"
 }
