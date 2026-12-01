@@ -1,0 +1,50 @@
+name: Actualizar y publicar radar cementero
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'site/index.html'
+      - '.github/workflows/radar.yml'
+permissions:
+  contents: read
+concurrency:
+  group: radar-cementero
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/update.py
+      - name: Guardar histórico
+        run: |
+          git config user.name 'radar-cementero[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/alertas.json site/estado.json
+          if ! git diff --cached --quiet; then git commit -m 'Actualizar radar automático'; git push; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
