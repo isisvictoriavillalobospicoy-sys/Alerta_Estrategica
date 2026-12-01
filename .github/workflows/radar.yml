@@ -26,11 +26,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/update.py
+      - name: Actualizar drivers BCRPData
+        run: python scripts/drivers.py
       - name: Guardar histórico
         run: |
           git config user.name 'radar-cementero[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/alertas.json site/estado.json
+          git add site/alertas.json site/estado.json site/drivers.json
           if ! git diff --cached --quiet; then git commit -m 'Actualizar radar automático'; git push; fi
       - uses: actions/upload-pages-artifact@v3
         with:
