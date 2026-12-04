@@ -1,12 +1,10 @@
 {
-  "last_attempt_utc": "2026-12-04T06:06:08.799022+00:00",
-  "successful_queries": 23,
+  "last_attempt_utc": "2026-12-04T15:04:16.802349+00:00",
+  "successful_queries": 24,
   "total_queries": 24,
-  "new_records": 2,
+  "new_records": 1,
   "removed_irrelevant": 0,
-  "merged_duplicates": 15,
-  "errors": [
-    "Perú: HTTPError"
-  ],
+  "merged_duplicates": 13,
+  "errors": [],
   "mode": "v3; fuentes seleccionadas; cobertura 30 días; fuentes primarias revisadas separadas"
 }
