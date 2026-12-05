@@ -1,8 +1,8 @@
 {
-  "last_attempt_utc": "2026-12-04T22:37:27.296458+00:00",
+  "last_attempt_utc": "2026-12-05T04:29:26.088422+00:00",
   "successful_queries": 24,
   "total_queries": 24,
-  "new_records": 1,
+  "new_records": 0,
   "removed_irrelevant": 0,
   "merged_duplicates": 13,
   "errors": [],
