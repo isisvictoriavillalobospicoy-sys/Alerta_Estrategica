@@ -1,10 +1,17 @@
 {
-  "last_attempt_utc": "2026-12-05T22:23:30.250063+00:00",
-  "successful_queries": 24,
+  "last_attempt_utc": "2026-12-06T04:02:12.762594+00:00",
+  "successful_queries": 18,
   "total_queries": 24,
   "new_records": 0,
   "removed_irrelevant": 0,
   "merged_duplicates": 13,
-  "errors": [],
+  "errors": [
+    "Perú: HTTPError",
+    "Perú: HTTPError",
+    "Latinoamérica: HTTPError",
+    "Latinoamérica: HTTPError",
+    "Global: HTTPError",
+    "Latinoamérica: HTTPError"
+  ],
   "mode": "v3; fuentes seleccionadas; cobertura 30 días; fuentes primarias revisadas separadas"
 }
