@@ -1,10 +1,12 @@
 {
-  "last_attempt_utc": "2026-12-11T15:29:45.798720+00:00",
-  "successful_queries": 24,
+  "last_attempt_utc": "2026-12-12T08:17:08.131375+00:00",
+  "successful_queries": 23,
   "total_queries": 24,
-  "new_records": 0,
+  "new_records": 2,
   "removed_irrelevant": 0,
-  "merged_duplicates": 13,
-  "errors": [],
+  "merged_duplicates": 8,
+  "errors": [
+    "Global: HTTPError"
+  ],
   "mode": "v3; fuentes seleccionadas; cobertura 30 días; fuentes primarias revisadas separadas"
 }
