@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:36:33.727089+00:00",
+  "updated_at": "2026-12-25T06:28:24.200147+00:00",
   "series": {
     "inflation": {
       "code": "PN01273PM",
@@ -58,7 +58,7 @@
           "value": 6.27143253602757
         }
       ],
-      "error": null,
+      "error": "JSONDecodeError",
       "fetched_at": "2026-12-24T23:36:33.338917+00:00"
     },
     "fx": {
@@ -226,7 +226,7 @@
           "value": 3.49557142857143
         }
       ],
-      "error": null,
+      "error": "JSONDecodeError",
       "fetched_at": "2026-12-24T23:36:33.352128+00:00"
     },
     "oil": {
@@ -394,7 +394,7 @@
           "value": 84.77
         }
       ],
-      "error": null,
+      "error": "JSONDecodeError",
       "fetched_at": "2026-12-24T23:36:33.344764+00:00"
     },
     "construction": {
@@ -454,7 +454,7 @@
           "value": 8.99000000000025
         }
       ],
-      "error": null,
+      "error": "JSONDecodeError",
       "fetched_at": "2026-12-24T23:36:33.315946+00:00"
     },
     "rate": {
@@ -514,7 +514,7 @@
           "value": 4.5
         }
       ],
-      "error": null,
+      "error": "JSONDecodeError",
       "fetched_at": "2026-12-24T23:36:33.315353+00:00"
     },
     "copper": {
@@ -682,7 +682,7 @@
           "value": 537.869837676526
         }
       ],
-      "error": null,
+      "error": "JSONDecodeError",
       "fetched_at": "2026-12-24T23:36:33.726652+00:00"
     },
     "publiccap": {
@@ -742,7 +742,7 @@
           "value": 6380.86501893252
         }
       ],
-      "error": null,
+      "error": "JSONDecodeError",
       "fetched_at": "2026-12-24T23:36:33.715686+00:00"
     }
   }
