@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T14:53:54.716506+00:00",
+  "updated_at": "2026-12-25T20:39:42.390220+00:00",
   "series": {
     "inflation": {
       "code": "PN01273PM",
@@ -58,8 +58,8 @@
           "value": 6.27143253602757
         }
       ],
-      "error": "JSONDecodeError",
-      "fetched_at": "2026-12-24T23:36:33.338917+00:00"
+      "error": null,
+      "fetched_at": "2026-12-25T20:39:42.074895+00:00"
     },
     "fx": {
       "code": "PD04638PD",
@@ -226,8 +226,8 @@
           "value": 3.49557142857143
         }
       ],
-      "error": "JSONDecodeError",
-      "fetched_at": "2026-12-24T23:36:33.352128+00:00"
+      "error": null,
+      "fetched_at": "2026-12-25T20:39:42.087633+00:00"
     },
     "oil": {
       "code": "PD04705XD",
@@ -394,8 +394,8 @@
           "value": 84.77
         }
       ],
-      "error": "JSONDecodeError",
-      "fetched_at": "2026-12-24T23:36:33.344764+00:00"
+      "error": null,
+      "fetched_at": "2026-12-25T20:39:42.093005+00:00"
     },
     "construction": {
       "code": "PN01724AM",
@@ -454,8 +454,8 @@
           "value": 8.99000000000025
         }
       ],
-      "error": "JSONDecodeError",
-      "fetched_at": "2026-12-24T23:36:33.315946+00:00"
+      "error": null,
+      "fetched_at": "2026-12-25T20:39:42.074521+00:00"
     },
     "rate": {
       "code": "PD04722MM",
@@ -514,8 +514,8 @@
           "value": 4.5
         }
       ],
-      "error": "JSONDecodeError",
-      "fetched_at": "2026-12-24T23:36:33.315353+00:00"
+      "error": null,
+      "fetched_at": "2026-12-25T20:39:42.092578+00:00"
     },
     "copper": {
       "code": "PD04701XD",
@@ -682,8 +682,8 @@
           "value": 537.869837676526
         }
       ],
-      "error": "JSONDecodeError",
-      "fetched_at": "2026-12-24T23:36:33.726652+00:00"
+      "error": null,
+      "fetched_at": "2026-12-25T20:39:42.386405+00:00"
     },
     "publiccap": {
       "code": "PN02210FM",
@@ -742,8 +742,8 @@
           "value": 6380.86501893252
         }
       ],
-      "error": "JSONDecodeError",
-      "fetched_at": "2026-12-24T23:36:33.715686+00:00"
+      "error": null,
+      "fetched_at": "2026-12-25T20:39:42.389748+00:00"
     }
   }
 }
