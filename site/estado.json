@@ -1,10 +1,10 @@
 {
-  "last_attempt_utc": "2026-12-29T13:43:21.140266+00:00",
+  "last_attempt_utc": "2026-12-29T21:20:50.746922+00:00",
   "successful_queries": 24,
   "total_queries": 24,
   "new_records": 0,
   "removed_irrelevant": 0,
-  "merged_duplicates": 1,
+  "merged_duplicates": 0,
   "errors": [],
   "mode": "v3; fuentes seleccionadas; cobertura 30 días; fuentes primarias revisadas separadas"
 }
